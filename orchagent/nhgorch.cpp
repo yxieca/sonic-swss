@@ -407,6 +407,7 @@ bool NextHopGroupMember::updateWeight(uint32_t weight)
 
     bool success = true;
 
+    /*
     m_key.weight = weight;
 
     if (isSynced())
@@ -418,6 +419,7 @@ bool NextHopGroupMember::updateWeight(uint32_t weight)
         sai_status_t status = sai_next_hop_group_api->set_next_hop_group_member_attribute(m_gm_id, &nhgm_attr);
         success = status == SAI_STATUS_SUCCESS;
     }
+    */
 
     return success;
 }
@@ -869,6 +871,7 @@ vector<sai_attribute_t> NextHopGroup::createNhgmAttrs(const NextHopGroupMember& 
     nhgm_attrs.push_back(nhgm_attr);
 
     /* Fill in the weight if set. */
+    /*
     auto weight  = nhgm.getWeight();
     if (weight != 0)
     {
@@ -876,6 +879,7 @@ vector<sai_attribute_t> NextHopGroup::createNhgmAttrs(const NextHopGroupMember& 
         nhgm_attr.value.s32 = weight;
         nhgm_attrs.push_back(nhgm_attr);
     }
+    */
 
     return nhgm_attrs;
 }

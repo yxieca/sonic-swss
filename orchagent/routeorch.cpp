@@ -365,7 +365,7 @@ bool RouteOrch::validnexthopinNextHopGroup(const NextHopKey &nexthop, uint32_t& 
         sai_attribute_t nhgm_attr;
 
         /* get updated nhkey with possible weight */
-        auto nhkey = nhopgroup->first.getNextHops().find(nexthop);
+        // auto nhkey = nhopgroup->first.getNextHops().find(nexthop);
 
         nhgm_attr.id = SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_GROUP_ID;
         nhgm_attr.value.oid = nhopgroup->second.next_hop_group_id;
@@ -375,12 +375,14 @@ bool RouteOrch::validnexthopinNextHopGroup(const NextHopKey &nexthop, uint32_t& 
         nhgm_attr.value.oid = m_neighOrch->getNextHopId(nexthop);
         nhgm_attrs.push_back(nhgm_attr);
 
+        /*
         if (nhkey->weight)
         {
             nhgm_attr.id = SAI_NEXT_HOP_GROUP_MEMBER_ATTR_WEIGHT;
             nhgm_attr.value.s32 = nhkey->weight;
             nhgm_attrs.push_back(nhgm_attr);
         }
+        */
 
         if (m_switchOrch->checkOrderedEcmpEnable())
         {
@@ -1287,7 +1289,7 @@ bool RouteOrch::addNextHopGroup(const NextHopGroupKey &nexthops)
     for (size_t i = 0; i < npid_count; i++)
     {
         auto nhid = next_hop_ids[i];
-        auto weight = nhopgroup_members_set[nhid].weight;
+        // auto weight = nhopgroup_members_set[nhid].weight;
 
         // Create a next hop group member
         vector<sai_attribute_t> nhgm_attrs;
@@ -1301,12 +1303,14 @@ bool RouteOrch::addNextHopGroup(const NextHopGroupKey &nexthops)
         nhgm_attr.value.oid = nhid;
         nhgm_attrs.push_back(nhgm_attr);
 
+        /*
         if (weight)
         {
             nhgm_attr.id = SAI_NEXT_HOP_GROUP_MEMBER_ATTR_WEIGHT;
             nhgm_attr.value.s32 = weight;
             nhgm_attrs.push_back(nhgm_attr);
         }
+        */
 
         if (m_switchOrch->checkOrderedEcmpEnable())
         {
